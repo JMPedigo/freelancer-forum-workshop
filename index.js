@@ -15,6 +15,8 @@ const NUM_FREELANCERS = 100;
 
 // Initialize a state variable to an array of NUM_FREELANCERS freelancer objects.
 const freelancers = Array.from({ length: NUM_FREELANCERS }, makeForum);
+// Initialize a state variable which will store the average rate of all freelancers.
+const averageRate = findAverageRate();
 // Write a function that returns a freelancer object with a randomly generated name, occupation, and rate according to the provided constants.
 function makeForum() {
   const name = NAMES[Math.floor(Math.random() * NAMES.length)];
