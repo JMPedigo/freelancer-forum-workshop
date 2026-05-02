@@ -54,6 +54,13 @@ function FreelancerRow() {
   return $freelancer;
 }
 
+// Write a component function to represent an array of freelancers.
+function FreelancerForum() {
+  const $tbody = document.createElement("tbody");
+  const $freelancers = freelancers.map(FreelancerRow);
+  $tbody.replaceChildren(...$freelancers);
+  return $tbody;
+}
 // === Render ===
 
 //function render() {
