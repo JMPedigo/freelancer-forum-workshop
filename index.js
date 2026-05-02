@@ -18,10 +18,13 @@ const freelancers = Array.from({ length: NUM_FREELANCERS }, makeFreelancer);
 // Initialize a state variable which will store the average rate of all freelancers.
 const averageRate = findAverageRate();
 // Write a function that returns a freelancer object with a randomly generated name, occupation, and rate according to the provided constants.
+function sample(array) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
 function makeFreelancer() {
-  const name = NAMES[Math.floor(Math.random() * NAMES.length)];
-  const occupation =
-    OCCUPATIONS[Math.floor(Math.random() * OCCUPATIONS.length)];
+  const name = sample(NAMES);
+  const occupation = sample(OCCUPATIONS);
   const rate =
     PRICE_RANGE.min +
     Math.floor(Math.random() * (PRICE_RANGE.max - PRICE_RANGE.min));
@@ -40,14 +43,14 @@ function findAverageRate() {
 // === Components ===
 
 // Write a component function to represent a single freelancer.
-function FreelancerRow() {
-  const $freelancer = document.createElement("tr");
-  $freelancer.innerHTML = `
+function FreelancerRow({ name, occupation, rate }) {
+  const $tr = document.createElement("tr");
+  $tr.innerHTML = `
   <td>${name}</td>
   <td>${occupation}</td>
   <td>$${rate}</td>
   `;
-  return $freelancer;
+  return $tr;
 }
 
 // Write a component function to represent an array of freelancers.

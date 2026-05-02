@@ -3,3 +3,40 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  align-items: center;
+}
+
+table {
+  width: 100%;
+  text-align: left;
+  border: 2px solid black;
+  border-collapse: collapse;
+}
+
+thead {
+  border-bottom: 2px solid black;
+  text-transform: uppercase;
+}
+
+th {
+  border: 2px dashed red;
+  padding: 1px;
+}
+
+td {
+  border: 1px dashed red;
+  padding: 3px;
+}
+
+tbody tr:nth-child(odd) {
+  background: rgb(40, 94, 62);
+  color: antiquewhite;
+}
