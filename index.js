@@ -19,8 +19,9 @@ const freelancers = Array.from({ length: NUM_FREELANCERS }, makeFreelancer);
 const averageRate = findAverageRate();
 // Write a function that returns a freelancer object with a randomly generated name, occupation, and rate according to the provided constants.
 function makeFreelancer() {
-  const name = sample(NAMES);
-  const occupation = sample(OCCUPATIONS);
+  const name = NAMES[Math.floor(Math.random() * NAMES.length)];
+  const occupation =
+    OCCUPATIONS[Math.floor(Math.random() * OCCUPATIONS.length)];
   const rate =
     PRICE_RANGE.min +
     Math.floor(Math.random() * (PRICE_RANGE.max - PRICE_RANGE.min));
@@ -36,11 +37,6 @@ function findAverageRate() {
   return total / freelancers.length;
 }
 
-function sample(array) {
-  return array[Math.floor(Math.random() * array.length)];
-}
-
-console.log(makeFreelancer());
 // === Components ===
 
 // Write a component function to represent a single freelancer.
@@ -70,7 +66,24 @@ function AverageRate() {
 }
 // === Render ===
 
-//function render() {
-// const $app = document.querySelector("#app");
-//}
-//render();
+// Write and call a render function that will mount the application onto the document.
+function render() {
+  const $app = document.querySelector("#app");
+  $app.innerHTML = `
+  <h1>Freelancer Forum</hf1>
+  <AverageRate></AverageRate>
+  <table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Occupation</th>
+            <th>Rate</th>
+        </tr>
+    </thead>
+    <tbody id="FreelancerForum"></tbody>
+  </table>
+  `;
+  $app.querySelector("AverageRate").replaceWith(AverageRate());
+  $app.querySelector("#FreelancerForum").replaceWith(FreelancerForum());
+}
+render();
