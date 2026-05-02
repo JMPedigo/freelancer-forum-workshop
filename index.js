@@ -14,11 +14,11 @@ const NUM_FREELANCERS = 100;
 // === State ===
 
 // Initialize a state variable to an array of NUM_FREELANCERS freelancer objects.
-const freelancers = Array.from({ length: NUM_FREELANCERS }, makeForum);
+const freelancers = Array.from({ length: NUM_FREELANCERS }, makeFreelancer);
 // Initialize a state variable which will store the average rate of all freelancers.
 const averageRate = findAverageRate();
 // Write a function that returns a freelancer object with a randomly generated name, occupation, and rate according to the provided constants.
-function makeForum() {
+function makeFreelancer() {
   const name = NAMES[Math.floor(Math.random() * NAMES.length)];
 
   const occ = OCCUPATIONS[Math.floor(Math.random() * OCCUPATIONS.length)];
@@ -39,8 +39,19 @@ function findAverageRate() {
   return total / freelancers.length;
 }
 
-console.log(makeForum());
+console.log(makeFreelancer());
 // === Components ===
+
+// Write a component function to represent a single freelancer.
+function Freelancer({ name, occ, rate }) {
+  const $freelancer = document.createElement("tr");
+  $freelancer.innerHTML = `
+  <td>${name}</td>
+  <td>${occ}</td>
+  <td>$${rate}</td>
+  `;
+  return $freelancer;
+}
 
 // === Render ===
 
