@@ -61,6 +61,13 @@ function FreelancerForum() {
   $tbody.replaceChildren(...$freelancers);
   return $tbody;
 }
+
+// Write a component function to represent the average rate of all freelancers.
+function AverageRate() {
+  const $p = document.createElement("p");
+  $p.textContent = `The average rate is $${averageRate.toFixed(2)}.`;
+  return $p;
+}
 // === Render ===
 
 //function render() {
